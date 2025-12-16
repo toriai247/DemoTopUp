@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demon FreeFire TopUp - BD</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 全局样式 */
+        :root {
+            --primary-yellow: #FFFDE7;
+            --secondary-yellow: #FFF59D;
+            --accent-yellow: #FFEB3B;
+            --text-black: #212121;
+            --text-gray: #757575;
+            --danger-red: #FF5252;
+            --success-green: #4CAF50;
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: var(--primary-yellow);
+            color: var(--text-black);
+            min-height: 100vh;
+        }
+        
+        /* 导航栏 */
+        .navbar {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 24px;
+            color: var(--text-black);
+        }
+        
+        .logo i {
+            color: #FF5722;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-black);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #FF5722;
+        }
+        
+        .user-auth {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-login {
+            background-color: transparent;
+            color: var(--text-black);
+            border: 2px solid var(--accent-yellow);
+        }
+        
+        .btn-register {
+            background-color: #FF5722;
+            color: white;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* 主要内容区 */
+        .container {
+            max-width: 1200px;
+            margin: 100px auto 40px;
+            padding: 0 20px;
+        }
+        
+        /* 页面切换系统 */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* 首页样式 */
+        .hero {
+            text-align: center;
+            padding: 50px 0;
+            background: linear-gradient(135deg, var(--primary-yellow), var(--secondary-yellow));
+            border-radius: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #FF5722;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .btn-topup {
+            background-color: #FF5722;
+            color: white;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .feature-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        
+        .feature-card i {
+            font-size: 40px;
+            color: #FF5722;
+            margin-bottom: 20px;
+        }
+        
+        /* 表单样式 */
+        .auth-form {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .form-group input:focus {
+            border-color: var(--accent-yellow);
+            outline: none;
+        }
+        
+        /* 充值选项 */
+        .topup-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .topup-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .topup-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .topup-header {
+            background-color: #FF5722;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .topup-body {
+            padding: 25px;
+        }
+        
+        .price {
+            font-size: 28px;
+            font-weight: bold;
+            color: #FF5722;
+            margin: 15px 0;
+        }
+        
+        /* 支付方式 */
+        .payment-methods {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        
+        .payment-method {
+            flex: 1;
+            min-width: 120px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .payment-method.active {
+            border-color: #FF5722;
+        }
+        
+        /* 页脚 */
+        .footer {
+            background-color: #333;
+            color: white;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 24px;
+        }
+        
+        /* 移动端响应式 */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: var(--shadow);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .container {
+                margin-top: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-fire"></i>
+                <span>Demon FreeFire TopUp</span>
+            </div>
+            
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <div class="nav-links" id="navLinks">
+                <a href="#" onclick="showPage('home')"><i class="fas fa-home"></i> Home</a>
+                <a href="#" onclick="showPage('topup')"><i class="fas fa-gamepad"></i> TopUp</a>
+                <a href="#" onclick="showPage('uid-topup')"><i class="fas fa-id-card"></i> UID TopUp</a>
+                <a href="#" onclick="showPage('offers')"><i class="fas fa-gift"></i> Hot Offers</a>
+                <a href="#" onclick="showPage('profile')"><i class="fas fa-user"></i> Profile</a>
+                <a href="#" onclick="showPage('about')"><i class="fas fa-info-circle"></i> About BD</a>
+                
+                <div class="user-auth">
+                    <button class="btn btn-login" onclick="showPage('login')">Login</button>
+                    <button class="btn btn-register" onclick="showPage('register')">Register</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容容器 -->
+    <div class="container">
+        <!-- 首页 -->
+        <div id="home" class="page active">
+            <div class="hero">
+                <h1>Demon FreeFire TopUp</h1>
+                <p>Fastest FreeFire Diamonds & Game TopUp in Bangladesh. Instant delivery, best prices, 24/7 support!</p>
+                <button class="btn btn-topup" onclick="showPage('topup')">TOP UP NOW</button>
+            </div>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Instant Delivery</h3>
+                    <p>Get your FreeFire diamonds within 30 seconds after payment confirmation.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>100% Safe</h3>
+                    <p>Secure payment methods with SSL encryption. Your account is safe with us.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-tags"></i>
+                    <h3>Best Prices</h3>
+                    <p>Lowest prices in Bangladesh with weekly and monthly special offers.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-headset"></i>
+                    <h3>24/7 Support</h3>
+                    <p>Our support team is always ready to help you with any issues.</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px;">
+                <h2>Popular TopUp Packages</h2>
+                <p style="margin-bottom: 30px;">Choose from our most popular diamond packages</p>
+                
+                <div class="topup-options">
+                    <div class="topup-card">
+                        <div class="topup-header">
+                            <h3>Basic Pack</h3>
+                        </div>
+                        <div class="topup-body">
+                            <p>100 Diamonds + 10 Bonus</p>
+                            <div class="price">৳ 120 Taka</div>
+                            <button class="btn btn-register" onclick="showPage('uid-topup')">Buy Now</button>
+                        </div>
+                    </div>
+                    
+                    <div class="topup-card">
+                        <div class="topup-header">
+                            <h3>Popular Pack</h3>
+                        </div>
+                        <div class="topup-body">
+                            <p>500 Diamonds + 50 Bonus</p>
+                            <div class="price">৳ 550 Taka</div>
+                            <button class="btn btn-register" onclick="showPage('uid-topup')">Buy Now</button>
+                        </div>
+                    </div>
+                    
+                    <div class="topup-card">
+                        <div class="topup-header">
+                            <h3>Elite Pack</h3>
+                        </div>
+                        <div class="topup-body">
+                            <p>1000 Diamonds + 150 Bonus</p>
+                            <div class="price">৳ 1050 Taka</div>
+                            <button class="btn btn-register" onclick="showPage('uid-topup')">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 登录页面 -->
+        <div id="login" class="page">
+            <h1 style="text-align: center; margin-bottom: 30px;">Login to Your Account</h1>
+            
+            <div class="auth-form">
+                <div class="form-group">
+                    <label for="login-uid">FreeFire UID or Email</label>
+                    <input type="text" id="login-uid" placeholder="Enter your UID or email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password">
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn btn-register" style="width: 100%; padding: 15px;" onclick="loginUser()">Login</button>
+                    <p style="margin-top: 20px;">Don't have an account? <a href="#" onclick="showPage('register')" style="color: #FF5722;">Register here</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 注册页面 -->
+        <div id="register" class="page">
+            <h1 style="text-align: center; margin-bottom: 30px;">Create New Account</h1>
+            
+            <div class="auth-form">
+                <div class="form-group">
+                    <label for="reg-name">Full Name</label>
+                    <input type="text" id="reg-name" placeholder="Enter your full name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="reg-email">Email Address</label>
+                    <input type="email" id="reg-email" placeholder="Enter your email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="reg-uid">FreeFire UID</label>
+                    <input type="text" id="reg-uid" placeholder="Enter your FreeFire UID">
+                </div>
+                
+                <div class="form-group">
+                    <label for="reg-phone">Phone Number (BD)</label>
+                    <input type="tel" id="reg-phone" placeholder="01XXXXXXXXX">
+                </div>
+                
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" placeholder="Create a password">
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn btn-register" style="width: 100%; padding: 15px;" onclick="registerUser()">Create Account</button>
+                    <p style="margin-top: 20px;">Already have an account? <a href="#" onclick="showPage('login')" style="color: #FF5722;">Login here</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 充值主页面 -->
+        <div id="topup" class="page">
+            <h1 style="text-align: center; margin-bottom: 10px;">FreeFire Diamonds TopUp</h1>
+            <p style="text-align: center; margin-bottom: 40px;">Select your diamond package and get instant delivery</p>
+            
+            <div class="topup-options">
+                <!-- 生成充值选项 -->
+            </div>
+        </div>
+
+        <!-- UID充值页面 -->
+        <div id="uid-topup" class="page">
+            <h1 style="text-align: center; margin-bottom: 30px;">UID TopUp</h1>
+            
+            <div class="auth-form">
+                <div class="form-group">
+                    <label for="topup-uid">Enter FreeFire UID</label>
+                    <input type="text" id="topup-uid" placeholder="Enter your 10-digit FreeFire UID">
+                    <p style="font-size: 14px; color: var(--text-gray); margin-top: 5px;">Find UID in FreeFire Game: Profile → Basic Info</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="topup-amount">Select Diamond Package</label>
+                    <select id="topup-amount">
+                        <option value="100">100 Diamonds + 10 Bonus - ৳ 120 Taka</option>
+                        <option value="500">500 Diamonds + 50 Bonus - ৳ 550 Taka</option>
+                        <option value="1000">1000 Diamonds + 150 Bonus - ৳ 1050 Taka</option>
+                        <option value="2000">2000 Diamonds + 400 Bonus - ৳ 2050 Taka</option>
+                        <option value="5000">5000 Diamonds + 1200 Bonus - ৳ 5050 Taka</option>
+                    </select>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn btn-register" style="width: 100%; padding: 15px;" onclick="showPage('payment')">Proceed to Payment</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 游戏道具充值 -->
+        <div id="game-topup" class="page">
+            <h1 style="text-align: center; margin-bottom: 30px;">Game Items & Characters TopUp</h1>
+            
+            <div style="margin-bottom: 30px; text-align: center;">
+                <button class="btn" style="background-color: #E0E0E0; margin: 5px;">Weapons</button>
+                <button class="btn" style="background-color: #E0E0E0; margin: 5px;">Characters</button>
+                <button class="btn" style="background-color: #E0E0E0; margin: 5px;">Skins</button>
+                <button class="btn" style="background-color: #E0E0E0; margin: 5px;">Vehicles</button>
+                <button class="btn" style="background-color: #E0E0E0; margin: 5px;">Bundles</button>
+            </div>
+            
+            <div class="topup-options">
+                <div class="topup-card">
+                    <div class="topup-header">
+                        <h3>M4A1 - Dragon Skin</h3>
+                    </div>
+                    <div class="topup-body">
+                        <p>Limited edition dragon skin for M4A1</p>
+                        <div class="price">৳ 350 Taka</div>
+                        <button class="btn" style="background-color: var(--accent-yellow);" onclick="showPage('uid-topup')">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <div class="topup-card">
+                    <div class="topup-header">
+                        <h3>Alok Character</h3>
+                    </div>
+                    <div class="topup-body">
+                        <p>Unlock Alok character with special ability</p>
+                        <div class="price">৳ 899 Taka</div>
+                        <button class="btn" style="background-color: var(--accent-yellow);" onclick="showPage('uid-topup')">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <div class="topup-card">
+                    <div class="topup-header">
+                        <h3>Motorcycle - Fire Edition</h3>
+                    </div>
+                    <div class="topup-body">
+                        <p>Exclusive fire design motorcycle</p>
+                        <div class="price">৳ 450 Taka</div>
+                        <button class="btn" style="background-color: var(--accent-yellow);" onclick="showPage('uid-topup')">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 每周/每月优惠 -->
+        <div id="offers" class="page">
+            <h1 style="text-align: center; margin-bottom: 10px;">Weekly & Monthly Hot Offers</h1>
+            <p style="text-align: center; margin-bottom: 40px; color: #FF5722; font-weight: bold;">Special discounts for Bangladesh players</p>
+            
+            <div class="topup-options">
+                <div class="topup-card">
+                    <div class="topup-header" style="background-color: #E91E63;">
+                        <h3>Weekly Special</h3>
+                        <p>Valid until: 7 days</p>
+                    </div>
+                    <div class="topup-body">
+                        <p>1000 Diamonds + 200 Bonus (Extra 50 diamonds!)</p>
+                        <div class="price" style="color: #E91E63;">৳ 999 Taka</div>
+                        <p style="text-decoration: line-through; color: var(--text-gray);">Original: ৳ 1050 Taka</p>
+                        <button class="btn btn-register" onclick="showPage('uid-topup')">Get Offer</button>
+                    </div>
+                </div>
+                
+                <div class="topup-card">
+                    <div class="topup-header" style="background-color: #9C27B0;">
+                        <h3>Monthly Mega Offer</h3>
+                        <p>Valid until: 30 days</p>
+                    </div>
+                    <div class="topup-body">
+                        <p>5000 Diamonds + 1500 Bonus (300 extra diamonds!)</p>
+                        <div class="price" style="color: #9C27B0;">৳ 4899 Taka</div>
+                        <p style="text-decoration: line-through; color: var(--text-gray);">Original: ৳ 5050 Taka</p>
+                        <button class="btn btn-register" onclick="showPage('uid-topup')">Get Offer</button>
+                    </div>
+                </div>
+                
+                <div class="topup-card">
+                    <div class="topup-header" style="background-color: #2196F3;">
+                        <h3>New User Offer</h3>
+                        <p>For first-time users only</p>
+                    </div>
+                    <div class="topup-body">
+                        <p>500 Diamonds + 100 Bonus at discounted price</p>
+                        <div class="price" style="color: #2196F3;">৳ 499 Taka</div>
+                        <p style="text-decoration: line-through; color: var(--text-gray);">Original: ৳ 550 Taka</p>
+                        <button class="btn btn-register" onclick="showPage('uid-topup')">Get Offer</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="background-color: white; padding: 30px; border-radius: 10px; margin-top: 40px; box-shadow: var(--shadow);">
+                <h3 style="margin-bottom: 20px; color: #FF5722;">How to Get Offers:</h3>
+                <ol style="padding-left: 20px;">
+                    <li style="margin-bottom: 10px;">Register on our website (Bangladesh users only)</li>
+                    <li style="margin-bottom: 10px;">Complete your first TopUp</li>
+                    <li style="margin-bottom: 10px;">Share our page on Facebook to get additional 5% discount</li>
+                    <li>Use promo code: <strong>DEMONBD10</strong> for extra 10% off</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- 支付页面 -->
+        <div id="payment" class="page">
+            <h1 style="text-align: center; margin-bottom: 30px;">Payment</h1>
+            
+            <div class="auth-form">
+                <div style="background-color: #E8F5E9; padding: 20px; border-radius: 10px; margin-bottom: 30px;">
+                    <h3 style="color: var(--success-green);">Order Summary</h3>
+                    <p>Diamonds: <strong>1000 + 150 Bonus</strong></p>
+                    <p>For UID: <strong id="display-uid">Not specified</strong></p>
+                    <p style="font-size: 24px; font-weight: bold; color: #FF5722; margin-top: 10px;">Total: ৳ 1050 Taka</p>
+                </div>
+                
+                <div class="form-group">
+                    <label>Select Payment Method (Bangladesh)</label>
+                    <div class="payment-methods">
+                        <div class="payment-method active" onclick="selectPayment('bkash')">
+                            <i class="fas fa-mobile-alt" style="font-size: 40px; color: #E2136E;"></i>
+                            <p>bKash</p>
+                        </div>
+                        
+                        <div class="payment-method" onclick="selectPayment('nagad')">
+                            <i class="fas fa-wallet" style="font-size: 40px; color: #F8A01C;"></i>
+                            <p>Nagad</p>
+                        </div>
+                        
+                        <div class="payment-method" onclick="selectPayment('rocket')">
+                            <i class="fas fa-rocket" style="font-size: 40px; color: #9C27B0;"></i>
+                            <p>Rocket</p>
+                        </div>
+                        
+                        <div class="payment-method" onclick="selectPayment('card')">
+                            <i class="fas fa-credit-card" style="font-size: 40px; color: #2196F3;"></i>
+                            <p>Card</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="bkash-details" class="payment-details">
+                    <h4>bKash Payment Instructions:</h4>
+                    <ol style="padding-left: 20px; margin-top: 10px;">
+                        <li>Go to bKash app or dial *247#</li>
+                        <li>Select "Send Money"</li>
+                        <li>Enter our bKash number: <strong>017XX-XXXXXX</strong></li>
+                        <li>Enter amount: <strong>৳ 1050</strong></li>
+                        <li>Enter reference: <strong>FF1050</strong></li>
+                        <li>Enter your PIN to complete</li>
+                    </ol>
+                    
+                    <div class="form-group" style="margin-top: 20px;">
+                        <label for="bkash-number">Your bKash Number</label>
+                        <input type="text" id="bkash-number" placeholder="01XXXXXXXXX">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="transaction-id">bKash Transaction ID</label>
+                        <input type="text" id="transaction-id" placeholder="Enter transaction ID (10-12 digits)">
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn btn-register" style="width: 100%; padding: 15px;" onclick="processPayment()">Confirm Payment</button>
+                    <p style="margin-top: 20px;">By confirming, you agree to our terms and conditions</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 个人资料页面 -->
+        <div id="profile" class="page">
+            <h1 style="text-align: center; margin-bottom: 30px;">My Profile</h1>
+            
+            <div class="auth-form">
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <div style="width: 100px; height: 100px; background-color: #FFCCBC; border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-user" style="font-size: 40px; color: #FF5722;"></i>
+                    </div>
+                    <h3 id="profile-name">User Name</h3>
+                    <p id="profile-email">user@example.com</p>
+                </div>
+                
+                <div class="form-group">
+                    <label>FreeFire UID</label>
+                    <input type="text" value="9876543210" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" value="+8801XXXXXXXXX" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label>Account Balance</label>
+                    <input type="text" value="৳ 0 Taka" readonly style="color: #FF5722; font-weight: bold;">
+                </div>
+                
+                <div class="form-group">
+                    <label>Total TopUps</label>
+                    <input type="text" value="3 orders" readonly>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn" style="background-color: var(--accent-yellow); margin-right: 10px;">Edit Profile</button>
+                    <button class="btn" style="background-color: #E0E0E0;">Order History</button>
+                    <button class="btn" style="background-color: var(--danger-red); color: white; margin-top: 10px;">Logout</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 关于BD页面 -->
+        <div id="about" class="page">
+            <h1 style="text-align: center; margin-bottom: 30px;">About Demon FreeFire TopUp - Bangladesh</h1>
+            
+            <div style="background-color: white; padding: 40px; border-radius: 15px; box-shadow: var(--shadow);">
+                <h2 style="color: #FF5722; margin-bottom: 20px;">Created By Noob Developer</h2>
+                
+                <p style="margin-bottom: 20px; line-height: 1.6;">
+                    Demon FreeFire TopUp is a specialized platform created for FreeFire gamers in Bangladesh. 
+                    Our mission is to provide the fastest, safest, and most affordable FreeFire diamond top-up 
+                    service in the country.
+                </p>
+                
+                <p style="margin-bottom: 20px; line-height: 1.6;">
+                    We understand the needs of Bangladeshi gamers and have optimized our service specifically 
+                    for the local market with:
+                </p>
+                
+                <ul style="padding-left: 20px; margin-bottom: 30px;">
+                    <li style="margin-bottom: 10px;">Local payment methods: bKash, Nagad, Rocket</li>
+                    <li style="margin-bottom: 10px;">Prices in Bangladeshi Taka (BDT)</li>
+                    <li style="margin-bottom: 10px;">24/7 customer support in Bengali</li>
+                    <li style="margin-bottom: 10px;">Special offers for Bangladeshi players</li>
+                    <li>Instant delivery to any FreeFire UID</li>
+                </ul>
+                
+                <h3 style="color: #FF5722; margin-bottom: 20px;">Our Social Media & Links</h3>
+                
+                <div class="social-links" style="justify-content: center; margin-bottom: 30px;">
+                    <a href="https://youtube.com/@alomvlogar?si=4sEyb9ED6BB1FYMr" target="_blank" style="color: #FF0000;">
+                        <i class="fab fa-youtube"></i> Alom Vlogar
+                    </a>
+                    <a href="https://youtube.com/@naxxivocreators?si=Wuu3vB43Eu14agAv" target="_blank" style="color: #FF0000;">
+                        <i class="fab fa-youtube"></i> Naxxivo Creators
+                    </a>
+                    <a href="https://www.facebook.com/share/1CaBWaSwvh/" target="_blank" style="color: #1877F2;">
+                        <i class="fab fa-facebook"></i> Noob Developer
+                    </a>
+                </div>
+                
+                <div style="background-color: var(--primary-yellow); padding: 20px; border-radius: 10px; margin-top: 30px;">
+                    <h4>Developer Information:</h4>
+                    <p><strong>Name:</strong> Noob Developer</p>
+                    <p><strong>Location:</strong> Chittagong, Bangladesh</p>
+                    <p><strong>Contact:</strong> +880 1996-958839</p>
+                    <p><strong>Website:</strong> naxxivo.xyz</p>
+                    <p><strong>Note:</strong> This is a demo website for educational purposes.</p>
+                </div>
+                
+                <h3 style="color: #FF5722; margin-top: 40px; margin-bottom: 20px;">YouTube Embeds:</h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px;">
+                    <div style="background-color: #000; color: white; padding: 20px; border-radius: 10px; text-align: center;">
+                        <i class="fab fa-youtube" style="font-size: 40px; color: #FF0000; margin-bottom: 10px;"></i>
+                        <h4>Alom Vlogar YouTube Channel</h4>
+                        <p>Anime and gaming content creator from Bangladesh</p>
+                        <a href="https://youtube.com/@alomvlogar?si=4sEyb9ED6BB1FYMr" target="_blank" style="color: #FFEB3B;">Visit Channel</a>
+                    </div>
+                    
+                    <div style="background-color: #000; color: white; padding: 20px; border-radius: 10px; text-align: center;">
+                        <i class="fab fa-youtube" style="font-size: 40px; color: #FF0000; margin-bottom: 10px;"></i>
+                        <h4>Naxxivo Creators YouTube</h4>
+                        <p>Creator platform for developers and content creators</p>
+                        <a href="https://youtube.com/@naxxivocreators?si=Wuu3vB43Eu14agAv" target="_blank" style="color: #FFEB3B;">Visit Channel</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer">
+        <div class="footer-content">
+            <div>
+                <h3>Demon FreeFire TopUp</h3>
+                <p>Fastest FreeFire diamond topup service in Bangladesh. Instant delivery, 24/7 support.</p>
+            </div>
+            
+            <div>
+                <h3>Quick Links</h3>
+                <p><a href="#" onclick="showPage('home')" style="color: white;">Home</a></p>
+                <p><a href="#" onclick="showPage('topup')" style="color: white;">TopUp</a></p>
+                <p><a href="#" onclick="showPage('offers')" style="color: white;">Hot Offers</a></p>
+                <p><a href="#" onclick="showPage('about')" style="color: white;">About BD</a></p>
+            </div>
+            
+            <div>
+                <h3>Contact Us</h3>
+                <p>Email: support@demontopup.com</p>
+                <p>Phone: +880 1996-958839</p>
+                <p>Chittagong, Bangladesh</p>
+                
+                <div class="social-links">
+                    <a href="https://www.facebook.com/share/1CaBWaSwvh/" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="https://youtube.com/@alomvlogar?si=4sEyb9ED6BB1FYMr" target="_blank"><i class="fab fa-youtube"></i></a>
+                    <a href="https://youtube.com/@naxxivocreators?si=Wuu3vB43Eu14agAv" target="_blank"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #555;">
+            <p>© 2023 Demon FreeFire TopUp. Created by Noob Developer. This is a demo website.</p>
+        </div>
+    </div>
+
+    <script>
+        // 页面切换功能
+        function showPage(pageId) {
+            // 隐藏所有页面
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // 显示目标页面
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+            
+            // 移动端：关闭菜单
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.remove('active');
+            
+            // 如果跳转到支付页面，更新UID显示
+            if (pageId === 'payment') {
+                const uidInput = document.getElementById('topup-uid');
+                const displayUid = document.getElementById('display-uid');
+                if (uidInput && uidInput.value) {
+                    displayUid.textContent = uidInput.value;
+                }
+            }
+            
+            // 如果跳转到充值页面，生成充值选项
+            if (pageId === 'topup') {
+                generateTopupOptions();
+            }
+            
+            // 滚动到顶部
+            window.scrollTo(0, 0);
+        }
+        
+        // 移动端菜单切换
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        });
+        
+        // 生成充值选项
+        function generateTopupOptions() {
+            const topupOptions = [
+                { diamonds: 100, bonus: 10, price: 120 },
+                { diamonds: 500, bonus: 50, price: 550 },
+                { diamonds: 1000, bonus: 150, price: 1050 },
+                { diamonds: 2000, bonus: 400, price: 2050 },
+                { diamonds: 5000, bonus: 1200, price: 5050 },
+                { diamonds: 10000, bonus: 3000, price: 9900 }
+            ];
+            
+            const container = document.querySelector('#topup .topup-options');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            topupOptions.forEach(option => {
+                const card = document.createElement('div');
+                card.className = 'topup-card';
+                
+                card.innerHTML = `
+                    <div class="topup-header">
+                        <h3>${option.diamonds} Diamonds</h3>
+                    </div>
+                    <div class="topup-body">
+                        <p>${option.diamonds} Diamonds + ${option.bonus} Bonus</p>
+                        <div class="price">৳ ${option.price} Taka</div>
+                        <button class="btn btn-register" onclick="showPage('uid-topup')">Buy Now</button>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+        
+        // 选择支付方式
+        function selectPayment(method) {
+            // 移除所有active类
+            const paymentMethods = document.querySelectorAll('.payment-method');
+            paymentMethods.forEach(pm => {
+                pm.classList.remove('active');
+            });
+            
+            // 为选中的添加active类
+            const selected = document.querySelector(`.payment-method[onclick*="${method}"]`);
+            if (selected) {
+                selected.classList.add('active');
+            }
+            
+            // 显示对应的支付详情
+            const paymentDetails = document.querySelectorAll('.payment-details');
+            paymentDetails.forEach(detail => {
+                detail.style.display = 'none';
+            });
+            
+            const targetDetails = document.getElementById(`${method}-details`);
+            if (targetDetails) {
+                targetDetails.style.display = 'block';
+            }
+        }
+        
+        // 用户登录
+        function loginUser() {
+            const uid = document.getElementById('login-uid').value;
+            const password = document.getElementById('login-password').value;
+            
+            if (!uid || !password) {
+                alert('Please enter both UID/Email and password');
+                return;
+            }
+            
+            // 模拟登录成功
+            alert('Login successful! Redirecting to home page...');
+            showPage('home');
+            
+            // 更新个人资料显示
+            document.getElementById('profile-name').textContent = uid;
+            document.getElementById('profile-email').textContent = uid.includes('@') ? uid : `${uid}@demontopup.com`;
+        }
+        
+        // 用户注册
+        function registerUser() {
+            const name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const uid = document.getElementById('reg-uid').value;
+            const phone = document.getElementById('reg-phone').value;
+            const password = document.getElementById('reg-password').value;
+            
+            if (!name || !email || !uid || !phone || !password) {
+                alert('Please fill all fields');
+                return;
+            }
+            
+            // 模拟注册成功
+            alert(`Registration successful! Welcome ${name}. You can now login.`);
+            showPage('login');
+        }
+        
+        // 处理支付
+        function processPayment() {
+            const uid = document.getElementById('topup-uid').value;
+            
+            if (!uid) {
+                alert('Please enter your FreeFire UID first');
+                showPage('uid-topup');
+                return;
+            }
+            
+            // 模拟支付处理
+            alert('Payment successful! Diamonds will be delivered to your FreeFire account within 30 seconds.');
+            
+            // 显示成功消息
+            const paymentForm = document.querySelector('#payment .auth-form');
+            paymentForm.innerHTML = `
+                <div style="text-align: center; padding: 40px;">
+                    <i class="fas fa-check-circle" style="font-size: 80px; color: #4CAF50; margin-bottom: 20px;"></i>
+                    <h2 style="color: #4CAF50;">Payment Successful!</h2>
+                    <p>Your diamonds are being delivered to UID: <strong>${uid}</strong></p>
+                    <p>Transaction ID: <strong>FF${Date.now().toString().slice(-8)}</strong></p>
+                    <p>Delivery time: <strong>Within 30 seconds</strong></p>
+                    <p style="margin-top: 30px;">Thank you for using Demon FreeFire TopUp!</p>
+                    <button class="btn btn-register" style="margin-top: 30px;" onclick="showPage('home')">Return to Home</button>
+                </div>
+            `;
+        }
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 默认显示首页
+            showPage('home');
+            
+            // 默认选中bKash支付
+            selectPayment('bkash');
+            
+            // 初始化充值选项
+            generateTopupOptions();
+        });
+    </script>
+</body>
+</html>
